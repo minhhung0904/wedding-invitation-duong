@@ -7,7 +7,7 @@ Bản dựng lại của thiệp cưới gốc trên CineLove: cùng bố cục,
 | Đường dẫn | Thiệp |
 | --- | --- |
 | `/qd-td` (và `/`) | Thiệp nhà trai, giống thiệp gốc |
-| `/td-qd` | Thiệp nhà gái: tên Thuỳ Dương và nhà gái đứng trước, "Bữa tiệc chung vui" tổ chức tại tư gia nhà gái (Xóm Yên Sơn 1, xã Đô Lương, tỉnh Nghệ An) |
+| `/td-qd` | Thiệp nhà gái: tên Thuỳ Dương và nhà gái đứng trước, "Bữa tiệc chung vui" tổ chức tại tư gia nhà gái (Xóm Yên Sơn 2, Đô Lương, Nghệ An) |
 
 Phần khác nhau giữa hai thiệp nằm trong `src/invitation.ts`. Địa chỉ nhà gái là `BRIDE_HOME_ADDRESS` trong `src/const.ts`.
 

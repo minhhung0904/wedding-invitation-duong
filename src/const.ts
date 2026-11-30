@@ -21,12 +21,13 @@ export const INVITE_LINES = ["TRÂN TRỌNG KÍNH MỜI", "ĐẾN CHUNG VUI CÙN
 export const DEFAULT_GUEST = "Quý Khách"
 
 export const ADDRESS = "Kho Mười Tấn, Xóm 2 Văn Sơn, Đô Lương, Nghệ An"
-// Link nút "Xem chỉ đường"
-export const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`
+// Link nút "Xem chỉ đường" — tư gia nhà trai (cả 2 sự kiện trên thiệp nhà trai, "Lễ thành hôn" trên thiệp nhà gái)
+export const MAP_URL = "https://maps.app.goo.gl/6Lyv2izEqJVhsfnYA?g_st=ic"
 
 // Tư gia nhà gái — dùng cho "Bữa tiệc chung vui" trên thiệp nhà gái (/td-qd)
-export const BRIDE_HOME_ADDRESS = "Xóm Yên Sơn 1, xã Đô Lương, tỉnh Nghệ An"
-export const BRIDE_HOME_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BRIDE_HOME_ADDRESS)}`
+export const BRIDE_HOME_ADDRESS = "Xóm Yên Sơn 2, Đô Lương, Nghệ An"
+export const BRIDE_HOME_MAP_URL =
+  "https://www.google.com/maps/place/18%C2%B054'40.0%22N+105%C2%B019'38.1%22E/@18.9107521,105.3261353,18.5z/data=!4m4!3m3!8m2!3d18.9111111!4d105.32725?hl=vi&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
 
 export const EVENTS = [
   {
@@ -35,7 +36,7 @@ export const EVENTS = [
     day: "19",
     month: "tháng 12",
     year: "năm 2026",
-    lunar: "(Tức ngày 12 tháng 11 năm Bính Ngọ)",
+    lunar: "(Tức ngày 11 tháng 11 năm Bính Ngọ)", // 19/12/2026 = 11/11 âm lịch (20/12 mới là 12/11)
     place: "tại tư gia nhà trai",
     address: ADDRESS,
     mapUrl: MAP_URL,
