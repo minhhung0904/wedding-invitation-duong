@@ -4,7 +4,7 @@ services:
   - type: web
     name: thiep-cuoi
     runtime: node
-    plan: free # gói miễn phí "ngủ" sau ~15 phút không có truy cập; lần mở đầu tiên sau đó mất 30–50 giây
+    plan: free # gói miễn phí "ngủ" sau ~15 phút không có truy cập => dùng UptimeRobot gọi /api/health mỗi 5 phút (xem README)
     region: singapore
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start

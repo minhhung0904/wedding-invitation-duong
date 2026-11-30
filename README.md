@@ -83,5 +83,9 @@ Mọi dữ liệu gửi lên đều được kiểm tra độ dài và giá tr�
 
    `AUTH_SECRET` được Render tạo tự động.
 4. **Chờ Render build xong** là xong. Thiệp ở `/qd-td` và `/td-qd`, trang quản trị ở `/admin`.
+5. **Giữ cho server không "ngủ"** (gói miễn phí của Render ngủ sau khoảng 15 phút không có ai truy cập, lần mở đầu tiên sau đó mất 30–60 giây):
+   tạo tài khoản miễn phí ở [UptimeRobot](https://uptimerobot.com) (hoặc [cron-job.org](https://cron-job.org)), thêm một monitor kiểu **HTTP(s)**,
+   địa chỉ `https://<tên-miền>/api/health`, chu kỳ **5 phút**. Server được gọi đều đặn nên không ngủ; UptimeRobot còn gửi email nếu thiệp bị lỗi.
+   Giờ chạy miễn phí hằng tháng của Render đủ cho 1 dịch vụ chạy liên tục — đừng tạo thêm dịch vụ miễn phí khác trong cùng tài khoản.
 
-> Gói miễn phí của Render "ngủ" sau khoảng 15 phút không có ai truy cập. Lần mở đầu tiên sau đó mất 30–50 giây. Nếu muốn khách mở thiệp lúc nào cũng nhanh, nâng lên gói trả phí, hoặc dùng một dịch vụ ping định kỳ vào `/api/health`.
+> `VITE_SITE_URL` được đọc lúc build. Nếu tên miền Render cấp khác với giá trị đã điền (vd. có thêm đuôi ngẫu nhiên), sửa lại biến này rồi bấm **Manual Deploy → Deploy latest commit** để build lại.
