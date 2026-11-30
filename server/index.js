@@ -216,6 +216,9 @@ app.use("/api", (_req, res) => res.status(404).json({ error: "Không có API nà
 /* ---------- Trang thiệp (dist/) ---------- */
 if (existsSync(DIST)) {
   app.use(express.static(DIST, { index: false, maxAge: "7d", setHeaders: (res, p) => p.endsWith(".html") && res.setHeader("Cache-Control", "no-cache") }))
+  // file tĩnh không tồn tại (vd. /assets/admin-<mã cũ>.js sau khi deploy bản mới) => 404 thật,
+  // KHÔNG trả index.html (trình duyệt nhận HTML thay cho JS => lỗi nạp module => trang trắng)
+  app.get(["/assets/*", "/fonts/*", /\.[a-z0-9]{2,5}$/i], (_req, res) => res.status(404).type("text/plain").send("Not found"))
   // mọi đường dẫn khác (/qd-td, /td-qd, /admin/...) => trả về index.html để React xử lý
   app.get("*", (_req, res) => res.sendFile(join(DIST, "index.html"), { headers: { "Cache-Control": "no-cache" } }))
 } else {
