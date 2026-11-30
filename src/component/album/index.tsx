@@ -3,8 +3,9 @@ import { IMG } from "../../images"
 import { FONT, Photo, Text } from "../canvas"
 import { Lightbox } from "../lightbox"
 
-// Các trang của cuốn album khi mở ra (mỗi ảnh một lần, theo thứ tự xuất hiện trên thiệp)
-const ALBUM_PAGES = [IMG.photo1, IMG.photo7, IMG.photo5, IMG.photo3, IMG.cover, IMG.photo6, IMG.photo4]
+// Các trang của cuốn album khi mở ra: 7 ảnh theo thứ tự xuất hiện trên thiệp,
+// rồi các ảnh CHỈ có trong album (không hiện trên thiệp): photo2, photo8, photo9
+const ALBUM_PAGES = [IMG.photo1, IMG.photo7, IMG.photo5, IMG.photo3, IMG.cover, IMG.photo6, IMG.photo4, IMG.photo2, IMG.photo8, IMG.photo9]
 
 /** Album (y 4064 → 5776) — bấm vào ảnh để mở cuốn album tại trang của ảnh đó */
 export const Album = () => {

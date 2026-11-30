@@ -91,10 +91,9 @@
 
 @media (min-width: 900px) {
   .rail {
-    position: absolute; // ngay bên phải thiệp (lớp phủ cùng khổ với thiệp)
-    top: 50%;
+    position: absolute; // ngay bên phải thiệp (lớp phủ cùng khổ với thiệp), bám đáy màn hình
+    bottom: calc(24px + env(safe-area-inset-bottom));
     left: calc(100% + 24px);
-    transform: translateY(-50%);
     pointer-events: auto;
     display: flex;
     flex-direction: column;
