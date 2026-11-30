@@ -27,10 +27,11 @@
  *   DELETE /api/admin/guests/:id
  */
 import express from "express"
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { checkCredentials, issueToken, requireAdmin } from "./auth.js"
+import { renderIndex } from "./preview.js"
 import { createStore } from "./store.js"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -219,8 +220,10 @@ if (existsSync(DIST)) {
   // file tĩnh không tồn tại (vd. /assets/admin-<mã cũ>.js sau khi deploy bản mới) => 404 thật,
   // KHÔNG trả index.html (trình duyệt nhận HTML thay cho JS => lỗi nạp module => trang trắng)
   app.get(["/assets/*", "/fonts/*", /\.[a-z0-9]{2,5}$/i], (_req, res) => res.status(404).type("text/plain").send("Not found"))
-  // mọi đường dẫn khác (/qd-td, /td-qd, /admin/...) => trả về index.html để React xử lý
-  app.get("*", (_req, res) => res.sendFile(join(DIST, "index.html"), { headers: { "Cache-Control": "no-cache" } }))
+  // mọi đường dẫn khác (/qd-td, /td-qd, /admin/...) => trả về index.html để React xử lý,
+  // kèm thẻ xem trước (Zalo / Messenger) riêng cho từng thiệp & tên khách trên link — xem server/preview.js
+  const indexHtml = readFileSync(join(DIST, "index.html"), "utf8")
+  app.get("*", (req, res) => res.set("Cache-Control", "no-cache").type("html").send(renderIndex(indexHtml, req)))
 } else {
   console.warn("[server] Chưa có thư mục dist/ — hãy chạy `npm run build` (khi dev thì dùng `npm run dev`)")
 }
