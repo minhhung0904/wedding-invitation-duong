@@ -1,0 +1,79 @@
+/* Lời chúc trôi lên — thông số lấy từ #blessing-box của thiệp gốc */
+.blessing-box {
+  position: absolute; // trong lớp phủ cùng khổ với thiệp
+  left: 16px;
+  bottom: 58px; // ngay trên thanh "Gửi lời chúc..."
+  z-index: 1;
+  display: flex;
+  width: min(285px, calc(100% - 32px));
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  // mép trên mờ dần
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+/* màn hình rộng không có thanh dưới => hạ sát đáy */
+@media (min-width: 1460px) {
+  .blessing-box {
+    bottom: 16px;
+  }
+}
+
+.blessing-offset {
+  width: 100%;
+  padding-top: 40px;
+}
+
+.blessing-track {
+  will-change: transform;
+  animation-name: blessing-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.blessing-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding-bottom: 7px;
+  min-height: 180px;
+}
+
+.blessing-message {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 7px;
+  background: rgba(225, 117, 117, 0.5);
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: left;
+  word-break: break-word;
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+@keyframes blessing-rise {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blessing-track {
+    animation: none;
+  }
+}

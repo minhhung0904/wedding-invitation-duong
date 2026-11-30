@@ -1,0 +1,80 @@
+:root {
+  --card-width: 500px;
+  --ink: #430404;
+  --side-w: 0px; // bề rộng cột lời chúc bên phải (chỉ có khi màn hình đủ rộng để không đè lên thiệp)
+}
+
+@media (min-width: 1460px) {
+  :root {
+    --side-w: 400px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: "Lora Regular", Georgia, serif;
+  color: var(--ink);
+  background: #ffffff; // nền xung quanh thiệp
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+
+  &.no-scroll {
+    overflow: hidden;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/*
+ * Lớp phủ chứa các nút nổi (nhạc, tự cuộn, thanh dưới, cột nút, lời chúc bay).
+ * Phủ toàn màn hình và căn giữa giống hệt thiệp (thiệp luôn ở chính giữa màn hình),
+ * nên các nút luôn bám theo thiệp ở mọi kích thước màn hình / mức zoom.
+ */
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.overlay-card {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-width);
+  height: 100%;
+}
+
+.card {
+  width: 100%;
+  max-width: var(--card-width);
+  margin: 0 auto;
+  padding-bottom: 64px; // chừa chỗ cho thanh công cụ
+  background: #fff9f4;
+}
+
+/* Màn hình rộng: thiệp ở giữa nền trắng, đổ bóng nhẹ để tách khỏi nền */
+@media (min-width: 900px) {
+  .card {
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
+  }
+}
+

@@ -1,0 +1,334 @@
+/* Xem ảnh dạng cuốn album */
+.album-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(90, 14, 20, 0.55), transparent 70%),
+    rgba(24, 8, 8, 0.94);
+  backdrop-filter: blur(4px);
+  animation: av-fade 0.3s ease;
+  user-select: none;
+  overflow: hidden;
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Đầu trang */
+.av-head {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  color: #f3e6d3;
+
+  h2 {
+    margin: 0;
+    font-family: "Luxurious Script", cursive;
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #e8cfa2;
+  }
+
+  p {
+    margin: 0 0 6px;
+    font-family: "Alisheia", serif;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+}
+
+.av-close {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(232, 207, 162, 0.5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #f3e6d3;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+}
+
+/* Vùng giữa: cuốn album + nút lật */
+.av-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Chồng ảnh */
+.av-stack {
+  position: relative;
+  height: 100%;
+  max-height: 620px;
+  aspect-ratio: 3 / 4.15;
+  max-width: calc(100% - 24px);
+  touch-action: none; // để vuốt ngang kéo ảnh theo tay, không cuộn trang
+  cursor: grab;
+
+  &.dragging {
+    cursor: grabbing;
+  }
+}
+
+/* hai tấm thẻ giấy lệch góc phía sau */
+.av-card-behind {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #f3e7d6, #e6d4bd);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+
+  &.b1 {
+    transform: rotate(-4deg) translate(-6px, 6px);
+    opacity: 0.75;
+  }
+  &.b2 {
+    transform: rotate(3deg) translate(6px, 4px);
+    opacity: 0.9;
+  }
+}
+
+.av-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  &.opening {
+    animation: av-open 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+}
+
+.av-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+
+  backface-visibility: hidden; // tách lớp riêng trên GPU => trượt mượt
+  transform: translateZ(0);
+
+  &.under {
+    z-index: 1;
+  }
+  &.top {
+    z-index: 2;
+    transform: translateX(112%); // vị trí chờ trước khi JS đặt vị trí xuất phát
+  }
+  /* vị trí & chuyển động của các lớp do JS điều khiển (một kiểu chuyển động cho cả hai chiều) */
+}
+
+/* lớp tối phủ lên tấm nằm dưới khi bị tấm mới đè lên (chỉ đổi opacity — nhẹ hơn filter) */
+.av-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: #1a0606;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tấm ảnh in */
+.av-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7% 7% 4%;
+  border-radius: 6px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 60% 30%, #fffaf2 0%, #f6ecdd 100%);
+  box-shadow: inset 0 0 18px rgba(120, 80, 40, 0.1);
+}
+
+/* Ảnh dán trên trang, có viền trắng và góc giữ ảnh */
+.av-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 8px;
+  background: #fff;
+  box-shadow:
+    0 6px 16px rgba(60, 30, 20, 0.22),
+    0 1px 3px rgba(60, 30, 20, 0.18);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  .corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #d9b98a 0 50%, transparent 50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+
+    &.tl {
+      top: -4px;
+      left: -4px;
+    }
+    &.tr {
+      top: -4px;
+      right: -4px;
+      transform: rotate(90deg);
+    }
+    &.br {
+      bottom: -4px;
+      right: -4px;
+      transform: rotate(180deg);
+    }
+    &.bl {
+      bottom: -4px;
+      left: -4px;
+      transform: rotate(270deg);
+    }
+  }
+}
+
+.av-pageno {
+  margin-top: 4%;
+  font-family: "Lora Regular", Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #8c6a5d;
+}
+
+/* Nút lật trang */
+.av-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-top: -20px;
+  border: 1px solid rgba(232, 207, 162, 0.55);
+  border-radius: 50%;
+  background: rgba(67, 4, 4, 0.75);
+  cursor: pointer;
+  transition: transform 0.15s;
+
+  &.prev {
+    left: -4px;
+  }
+  &.next {
+    right: -4px;
+  }
+  &:active {
+    transform: scale(0.92);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #f3e6d3;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* Hàng ảnh nhỏ */
+.av-thumbs {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 4px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    flex: none;
+    width: 46px;
+    height: 60px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    overflow: hidden;
+    background: none;
+    opacity: 0.5;
+    cursor: pointer;
+    transition:
+      opacity 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+
+    &.active {
+      opacity: 1;
+      border-color: #d9b98a;
+      transform: translateY(-2px);
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes av-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* mở album: tấm ảnh nổi lên */
+@keyframes av-open {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-sheet.opening {
+    animation: none !important;
+  }
+}

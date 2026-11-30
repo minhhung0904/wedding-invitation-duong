@@ -1,0 +1,99 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000; // trên cùng: che cả nút nhạc, nút tự cuộn, thanh công cụ
+  background: rgba(20, 4, 6, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: modal-fade 0.25s ease;
+}
+
+/* khung bọc: chứa icon nhô lên + tấm cửa sổ (tấm cuộn được nên icon phải nằm ngoài nó) */
+.modal-wrap {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-width);
+  animation: modal-up 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* icon nhô lên khỏi mép trên, như cửa sổ lời chúc của thiệp gốc */
+.modal-icon {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  z-index: 2;
+  width: 140px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  animation: modal-icon-float 3s ease-in-out infinite;
+}
+
+.modal-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 88vh;
+  max-height: 88dvh; // co theo vùng nhìn thấy khi bàn phím điện thoại bật lên
+  overflow-y: auto;
+  background: #fffdf9;
+  border-radius: 22px 22px 0 0;
+  padding: 28px 20px 32px;
+}
+
+.modal-wrap.has-icon .modal-sheet {
+  padding-top: 52px; // chừa chỗ cho icon
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  color: #8a7468;
+  cursor: pointer;
+}
+
+.modal-title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-family: "Luxurious Script", cursive;
+  font-weight: 400;
+  font-size: 38px;
+  color: #8c6a5d;
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes modal-icon-float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-icon {
+    animation: none;
+  }
+}

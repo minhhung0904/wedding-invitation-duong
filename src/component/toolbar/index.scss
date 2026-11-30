@@ -1,0 +1,391 @@
+.toolbar {
+  position: absolute; // nằm trong lớp phủ cùng khổ với thiệp (.overlay-card)
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.toolbar-input {
+  flex: 0 1 190px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 38px;
+  padding: 0 8px 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Màn hình rộng có cột lời chúc: bỏ thanh dưới (ô gửi lời chúc đã ở cột phải) */
+@media (min-width: 1460px) {
+  .toolbar {
+    display: none;
+  }
+}
+
+/* Nút lên / xuống — chỉ hiện khi màn hình đủ rộng để không đè lên cột nút cạnh thiệp */
+.page-nav {
+  display: none;
+}
+
+@media (min-width: 1680px) {
+  .page-nav {
+    position: fixed; // bám mép phải vùng thiệp, cạnh cột lời chúc
+    top: 50%;
+    right: calc(var(--side-w) + 32px);
+    transform: translateY(-50%);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    button {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: none;
+      border-radius: 50%;
+      background: #f3eeea;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #ecdcd3;
+      }
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #430404;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+}
+
+
+.rail {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .rail {
+    position: absolute; // ngay bên phải thiệp (lớp phủ cùng khổ với thiệp)
+    top: 50%;
+    left: calc(100% + 24px);
+    transform: translateY(-50%);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border: none;
+      background: none;
+      color: #430404;
+      font-family: "Lora Regular", Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      white-space: nowrap; // nhãn "Điện thoại" giữ trên 1 dòng
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+
+      &:hover .rail-icon,
+      &:focus-visible .rail-icon {
+        transform: translateY(-2px);
+        background: #430404;
+        box-shadow: 0 6px 16px rgba(67, 4, 4, 0.28);
+
+        svg {
+          stroke: #fff9f4;
+        }
+        .fill {
+          fill: #fff9f4;
+        }
+      }
+
+      &:focus-visible .rail-icon {
+        outline: 2px solid #d9b98a;
+        outline-offset: 3px;
+      }
+
+      &:active .rail-icon {
+        transform: scale(0.94);
+      }
+    }
+  }
+
+  .rail-avatar {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff9f4;
+    box-shadow:
+      0 0 0 1.5px #d9b98a,
+      0 4px 12px rgba(67, 4, 4, 0.18);
+  }
+
+  .rail-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff9f4;
+    border: 1px solid #d9b98a;
+    box-shadow: 0 3px 10px rgba(67, 4, 4, 0.1);
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease,
+      box-shadow 0.2s ease;
+
+    svg {
+      display: block;
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: #430404;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.2s ease;
+    }
+
+    .fill {
+      fill: #430404;
+      stroke: none;
+      transition: fill 0.2s ease;
+    }
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  z-index: 3100; // thông báo luôn nổi trên modal
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* Mã QR mở thiệp: đặt trong khung điện thoại, giữa mã có chữ lồng tên => khác hẳn mã chuyển khoản */
+.qr-panel {
+  text-align: center;
+
+  .qr-phone {
+    position: relative;
+    width: 232px;
+    margin: 4px auto 18px;
+    padding: 30px 14px 16px;
+    border: 2px solid #430404;
+    border-radius: 34px;
+    background: #fffaf5;
+    box-shadow:
+      0 0 0 5px #f3e6dc,
+      0 12px 28px rgba(67, 4, 4, 0.16);
+  }
+
+  .qr-phone-notch {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: 54px;
+    height: 7px;
+    border-radius: 999px;
+    background: #430404;
+    transform: translateX(-50%);
+  }
+
+  .qr-code {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .qr-loading {
+    padding-top: 90px;
+  }
+
+  /* chữ lồng ở giữa mã (mức sửa lỗi H nên vẫn quét được) */
+  .qr-mono {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 7px;
+    border: 1.5px solid #430404;
+    border-radius: 8px;
+    background: #fffaf5;
+    font-family: "Lora Regular", Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #430404;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+
+    i {
+      font-style: normal;
+      font-size: 10px;
+      color: #b3262c;
+    }
+  }
+
+  .qr-phone-tag {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8c6a5d;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: #6b5a55;
+  }
+
+  .qr-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1.4;
+
+    svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #430404;
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+    }
+
+    b {
+      color: #430404;
+    }
+  }
+}
+
+
+
+
+
+/* Ô gửi lời chúc — cỡ to, rõ (theo bố cục cửa sổ lời chúc của thiệp gốc) */
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid rgba(140, 106, 93, 0.4);
+    border-radius: 10px;
+    background: #fff;
+    color: #2d2522;
+    font-size: 16px; // >= 16px để điện thoại không tự phóng to khi gõ
+    line-height: 1.5;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+
+    &::placeholder {
+      color: #b19c90;
+    }
+
+    &:focus {
+      border-color: #8c6a5d;
+      box-shadow: 0 0 0 3px rgba(217, 185, 138, 0.25);
+    }
+  }
+
+  input {
+    height: 50px;
+  }
+
+  textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  button {
+    height: 48px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8c6a5d, #6e4f44);
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(110, 79, 68, 0.25);
+    transition: transform 0.15s;
+
+    &:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      box-shadow: none;
+    }
+  }
+}
+
+.wish-error {
+  margin: -4px 0 0;
+  font-size: 13px;
+  color: #b42318;
+  text-align: center;
+}

@@ -1,0 +1,251 @@
+/*
+ * "Xác nhận tham dự" — giữ nguyên font & màu của thiệp gốc (kiểu "line", không đóng khung):
+ *   --rv-accent #8c6a5d · --rv-text #2d2522 · --rv-hl #ecdcd3 · tiêu đề Luxurious Script 54px · chữ Lora Regular
+ */
+.rsvp-card {
+  --rv-accent: #8c6a5d;
+  --rv-text: #2d2522;
+  --rv-hl: #ecdcd3;
+  --rv-line: color-mix(in srgb, #2d2522 28%, transparent);
+
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--rv-text);
+  font-family: "Lora Regular", Georgia, serif;
+  font-size: 14px;
+  line-height: 1.4;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.rsvp-title {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: "Luxurious Script", cursive;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--rv-accent);
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0;
+}
+
+.rsvp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  input {
+    width: 100%;
+    padding: 5px 0;
+    border: 0;
+    border-bottom: 1px solid var(--rv-line);
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    color: var(--rv-text);
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-bottom-color: var(--rv-accent);
+    }
+  }
+}
+
+/* Nhãn: chữ nhỏ in hoa giãn chữ như thiệp gốc */
+.rsvp-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rv-accent);
+}
+
+/* Hai lựa chọn: dạng "chip" bo tròn như thiệp gốc, chia đều hai bên */
+.rsvp-choices {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 8px;
+
+  button {
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, #8c6a5d 40%, transparent);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--rv-text);
+    font-size: 13px;
+    line-height: 1.25;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+
+    &.active {
+      background: var(--rv-hl);
+      border-color: var(--rv-hl);
+    }
+  }
+}
+
+/* Số lượng người: nhãn bên trái, nút − / + bên phải, gạch chân như ô nhập */
+.rsvp-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--rv-line);
+  transition: opacity 0.2s;
+
+  &.disabled {
+    opacity: 0.4;
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  b {
+    min-width: 62px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, #8c6a5d 40%, transparent);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--rv-accent);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+}
+
+.rsvp-error {
+  min-height: 14px;
+  margin: -8px 0 -8px;
+  font-size: 12px;
+  line-height: 14px;
+  color: #b42318;
+  text-align: center;
+}
+
+/* Nút gửi như thiệp gốc */
+.rsvp-submit {
+  align-self: center;
+  min-height: 40px;
+  min-width: 200px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--rv-accent);
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.15s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+/* Đã gửi — đúng thiệp gốc (kiểu "line"): tiêu đề chữ viết tay cùng cỡ tiêu đề thẻ + một dòng hồi âm, căn giữa thẻ */
+.rsvp-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 0;
+  text-align: center;
+}
+
+.rsvp-done-title {
+  margin: 0;
+  font-family: "Luxurious Script", cursive;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--rv-accent);
+  overflow-wrap: anywhere;
+}
+
+.rsvp-done-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--rv-text) 78%, transparent);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Nút "Chỉnh sửa hồi âm": nhẹ nhàng, cùng màu chữ nhấn của thẻ */
+.rsvp-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 7px 16px;
+  border: 1px solid color-mix(in srgb, #8c6a5d 40%, transparent);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--rv-accent);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    background: var(--rv-hl);
+    border-color: var(--rv-hl);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}

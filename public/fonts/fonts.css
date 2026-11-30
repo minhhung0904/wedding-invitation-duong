@@ -1,0 +1,51 @@
+/* Font gốc của thiệp, tải từ https://assets.cinelove.me/fonts/webfonts/<tên>/ */
+@font-face {
+  font-family: "Alisheia";
+  src: url("alisheia.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora Regular";
+  src: url("lora-regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arcittya Begatri";
+  src: url("arcittya-begatri.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Beyond Perfection";
+  src: url("beyond-perfection.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "HoaTay1";
+  src: url("hoatay1.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria Signature 400";
+  src: url("alexandria-signature-400.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hastegi";
+  src: url("hastegi.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Luxurious Script";
+  src: url("luxurious-script.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Activists Regular";
+  src: url("activists-regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ebgaramond Regular";
+  src: url("ebgaramond-regular.woff2") format("woff2");
+  font-display: swap;
+}

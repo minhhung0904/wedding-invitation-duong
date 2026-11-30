@@ -1,0 +1,28 @@
+# Render Blueprint — deploy thiệp + backend thành 1 dịch vụ từ repo này.
+# Trên Render: New → Blueprint → chọn repo → điền các biến có "sync: false" khi được hỏi.
+services:
+  - type: web
+    name: thiep-cuoi
+    runtime: node
+    plan: free # gói miễn phí "ngủ" sau ~15 phút không có truy cập; lần mở đầu tiên sau đó mất 30–50 giây
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # ----- Backend -----
+      - key: MONGODB_URI # chuỗi kết nối MongoDB Atlas
+        sync: false
+      - key: MONGODB_DB
+        value: thiep_cuoi
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD # mật khẩu đăng nhập /admin
+        sync: false
+      - key: AUTH_SECRET # chuỗi bí mật ký phiên đăng nhập — Render tự tạo ngẫu nhiên
+        generateValue: true
+      # ----- Frontend (đọc lúc build) -----
+      - key: VITE_SITE_URL # tên miền thiệp, vd: https://thiep-cuoi.onrender.com
+        sync: false

@@ -1,0 +1,108 @@
+/* Nút nhạc dạng đĩa than — góc trên phải của khung thiệp */
+.music-btn {
+  position: absolute; // nằm trong lớp phủ cùng khổ với thiệp (.overlay-card)
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active .music-disc {
+    transform: scale(0.92);
+  }
+}
+
+/* Đĩa: nền đỏ nâu + vân rãnh tròn + vệt sáng */
+.music-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 38%, transparent 62%, rgba(255, 255, 255, 0.1) 100%),
+    repeating-radial-gradient(circle at center, #430404 0 1.5px, #5a0a0a 1.5px 3px);
+  border: 1px solid #d9b98a;
+  box-shadow:
+    0 3px 10px rgba(67, 4, 4, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.2s ease,
+    opacity 0.3s ease;
+}
+
+/* Nhãn giữa đĩa */
+.music-label {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #fff9f4;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1px #d9b98a;
+
+  svg {
+    width: 19px;
+    height: 19px;
+    fill: #430404;
+  }
+}
+
+/* Vòng sóng lan ra khi đang phát */
+.music-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(217, 185, 138, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-btn.playing {
+  .music-disc {
+    animation: music-spin 4s linear infinite;
+  }
+  .music-ripple {
+    animation: music-ripple 2.4s ease-out infinite;
+  }
+  .music-ripple.delay {
+    animation-delay: 1.2s;
+  }
+}
+
+/* Tắt nhạc: đĩa đứng yên, nhãn giữa hiện loa tắt tiếng */
+.music-btn.paused .music-label svg.muted {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes music-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes music-ripple {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-btn.playing .music-disc,
+  .music-btn.playing .music-ripple {
+    animation: none;
+  }
+}

@@ -1,0 +1,164 @@
+/* Cột lời chúc bên phải — chỉ hiện trên màn hình rộng */
+.wish-sidebar {
+  display: none;
+}
+
+@media (min-width: 1460px) {
+  .wish-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    width: var(--side-w);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-left: 1px solid #efe6e0;
+    font-family: "Lora Regular", Georgia, serif;
+    color: #2d2522;
+  }
+}
+
+.ws-title {
+  margin: 0 20px;
+  padding: 18px 0 12px;
+  border-bottom: 1px solid #efe6e0;
+  text-align: center;
+  font-family: "Luxurious Script", cursive;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #430404;
+}
+
+.ws-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 20px 16px;
+}
+
+.ws-count {
+  margin: 14px 0 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #8c6a5d;
+}
+
+.ws-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  animation: ws-in 0.35s ease;
+
+  & + & {
+    border-top: 1px dashed #f0e6df;
+  }
+}
+
+.ws-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #430404;
+}
+
+.ws-body {
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b4a44;
+  }
+
+  p {
+    margin: 4px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  time {
+    font-size: 12px;
+    color: #b19c90;
+  }
+}
+
+.ws-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid #efe6e0;
+}
+
+.ws-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  /* ô "Gửi lời chúc…" — bấm để mở cửa sổ gửi lời chúc */
+  .ws-open {
+    flex: 1;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #f5f0ec;
+    font: inherit;
+    font-size: 15px;
+    color: #9a8a85;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+
+    &:hover {
+      background: #fff;
+      border-color: #d9b98a;
+    }
+  }
+
+  .ws-send {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a0c13, #430404);
+    box-shadow: 0 4px 12px rgba(67, 4, 4, 0.3);
+    cursor: pointer;
+    transition: transform 0.15s;
+
+    &:active {
+      transform: scale(0.92);
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #fff9f4;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+}
+
+@keyframes ws-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

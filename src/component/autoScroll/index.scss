@@ -1,0 +1,42 @@
+/* Nút tự động cuộn — góc trên trái của khung thiệp (40px như thiệp gốc) */
+.autoscroll-btn {
+  position: absolute; // nằm trong lớp phủ cùng khổ với thiệp (.overlay-card)
+  top: 14px; // canh giữa theo hàng với nút nhạc bên phải
+  left: 10px;
+  z-index: 3;
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    opacity 0.4s ease,
+    visibility 0s linear 0s;
+  -webkit-tap-highlight-color: transparent;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+
+  /* Đang tự cuộn: ẩn nút (hiện lại khi khách chạm / tự cuộn làm dừng) */
+  &.running {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.8);
+    transition:
+      transform 0.4s ease,
+      opacity 0.4s ease,
+      visibility 0s linear 0.4s;
+  }
+}
