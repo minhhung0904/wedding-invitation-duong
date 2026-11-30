@@ -134,35 +134,35 @@ export const LinkMaker = ({ notify }: { notify: (m: string) => void }) => {
 
   return (
     <>
-      <section className="ad-card ad-maker">
-        <h3 className="ad-sub">Một khách</h3>
+      <section className="qt-card qt-maker">
+        <h3 className="qt-sub">Một khách</h3>
         {/* máy tính: tên khách & chọn thiệp nằm cùng hàng; điện thoại: xếp dọc */}
-        <div className="ad-maker-row">
-          <div className="ad-field">
-            <label className="ad-label" htmlFor="ad-name">
+        <div className="qt-maker-row">
+          <div className="qt-field">
+            <label className="qt-label" htmlFor="qt-name">
               Tên khách
             </label>
             <input
-              id="ad-name"
-              className="ad-input ad-big"
+              id="qt-name"
+              className="qt-input qt-big"
               placeholder="Vd: Anh Nam, Chị Lan và gia đình…"
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
           </div>
-          <div className="ad-field">
-            <span className="ad-label">Thiệp của</span>
+          <div className="qt-field">
+            <span className="qt-label">Thiệp của</span>
             <SidePicker side={side} onChange={setSide} />
           </div>
         </div>
-        <div className="ad-field ad-note-field">
-          <label className="ad-label" htmlFor="ad-note">
+        <div className="qt-field qt-note-field">
+          <label className="qt-label" htmlFor="qt-note">
             Ghi chú <small>(không bắt buộc — để phân biệt khách trùng tên)</small>
           </label>
           <input
-            id="ad-note"
-            className="ad-input"
+            id="qt-note"
+            className="qt-input"
             placeholder="Vd: bạn đại học, đồng nghiệp, hàng xóm…"
             maxLength={120}
             value={note}
@@ -170,27 +170,27 @@ export const LinkMaker = ({ notify }: { notify: (m: string) => void }) => {
           />
         </div>
 
-        <div className={`ad-result ${link ? "" : "empty"}`}>
+        <div className={`qt-result ${link ? "" : "empty"}`}>
           {link ? (
             <>
-              <p className="ad-result-name">
+              <p className="qt-result-name">
                 Trên thiệp hiển thị: <b>{display}</b>
               </p>
-              <a className="ad-url" href={link} target="_blank" rel="noreferrer">
+              <a className="qt-url" href={link} target="_blank" rel="noreferrer">
                 {link}
               </a>
-              <div className="ad-row-actions">
-                <button className="ad-btn primary" onClick={() => copyAndSave(link, "link")}>
+              <div className="qt-row-actions">
+                <button className="qt-btn primary" onClick={() => copyAndSave(link, "link")}>
                   Sao chép link
                 </button>
-                <button className="ad-btn" onClick={() => copyAndSave(inviteMessage(display, side, link), "lời mời")}>
+                <button className="qt-btn" onClick={() => copyAndSave(inviteMessage(display, side, link), "lời mời")}>
                   Sao chép lời mời
                 </button>
-                <a className="ad-btn" href={link} target="_blank" rel="noreferrer">
+                <a className="qt-btn" href={link} target="_blank" rel="noreferrer">
                   Xem thiệp
                 </a>
                 <button
-                  className="ad-btn"
+                  className="qt-btn"
                   disabled={isSaved}
                   onClick={async () => {
                     const r = await saveCurrent(false)
@@ -200,7 +200,7 @@ export const LinkMaker = ({ notify }: { notify: (m: string) => void }) => {
                   {isSaved ? "Đã lưu" : "Lưu vào danh sách"}
                 </button>
               </div>
-              <p className="ad-hint">
+              <p className="qt-hint">
                 Sao chép link / lời mời sẽ tự lưu khách vào “Lịch sử link thiệp” bên dưới. Trùng tên với khách đã có vẫn lưu bình thường — nên thêm ghi chú để dễ phân biệt.
               </p>
             </>
@@ -219,7 +219,7 @@ export const LinkMaker = ({ notify }: { notify: (m: string) => void }) => {
 }
 
 const SidePicker = ({ side, onChange }: { side: Side; onChange: (s: Side) => void }) => (
-  <div className="ad-seg" role="radiogroup">
+  <div className="qt-seg" role="radiogroup">
     {(Object.keys(SIDE_LABEL) as Side[]).map((s) => (
       <button key={s} type="button" role="radio" aria-checked={side === s} className={side === s ? "active" : ""} onClick={() => onChange(s)}>
         {SIDE_LABEL[s]}
@@ -318,14 +318,14 @@ const BulkImport = ({ base, defaultSide, notify }: { base: string; defaultSide: 
   }
 
   return (
-    <section className="ad-card ad-bulk">
-      <h3 className="ad-sub">Nhập hàng loạt từ Excel</h3>
-      <p className="ad-hint ad-bulk-hint">
+    <section className="qt-card qt-bulk">
+      <h3 className="qt-sub">Nhập hàng loạt từ Excel</h3>
+      <p className="qt-hint qt-bulk-hint">
         File cần có cột <b>Tên khách</b>. Có thể thêm cột <b>Thiệp</b> ghi “Nhà trai” hoặc “Nhà gái” (dòng để trống sẽ lấy theo lựa chọn{" "}
         <b>{SIDE_LABEL[defaultSide]}</b> ở trên) và cột <b>Ghi chú</b> để phân biệt khách trùng tên. Tên trùng vẫn được giữ nguyên.
       </p>
 
-      <div className="ad-row-actions">
+      <div className="qt-row-actions">
         <input
           ref={fileRef}
           type="file"
@@ -336,38 +336,38 @@ const BulkImport = ({ base, defaultSide, notify }: { base: string; defaultSide: 
             if (f) importFile(f)
           }}
         />
-        <button className="ad-btn primary" disabled={busy} onClick={() => fileRef.current?.click()}>
+        <button className="qt-btn primary" disabled={busy} onClick={() => fileRef.current?.click()}>
           {busy ? "Đang đọc file…" : "Chọn file Excel"}
         </button>
-        <button className="ad-btn" onClick={downloadTemplate}>
+        <button className="qt-btn" onClick={downloadTemplate}>
           Tải file mẫu
         </button>
       </div>
 
       {error && (
-        <p className="ad-error" role="alert">
+        <p className="qt-error" role="alert">
           {error}
         </p>
       )}
 
       {rows.length > 0 && (
         <>
-          <div className="ad-bulk-head">
+          <div className="qt-bulk-head">
             <span>
               <b>{rows.length}</b> khách từ <i>{fileName}</i>
             </span>
-            <div className="ad-row-actions">
-              <button className="ad-btn small primary" disabled={saving || saved} onClick={saveAll}>
+            <div className="qt-row-actions">
+              <button className="qt-btn small primary" disabled={saving || saved} onClick={saveAll}>
                 {saving ? "Đang lưu…" : saved ? "Đã lưu vào danh sách" : "Lưu tất cả vào danh sách"}
               </button>
-              <button className="ad-btn small" onClick={downloadResult}>
+              <button className="qt-btn small" onClick={downloadResult}>
                 Tải file Excel có link
               </button>
-              <button className="ad-btn small" onClick={copyAll}>
+              <button className="qt-btn small" onClick={copyAll}>
                 Sao chép tất cả
               </button>
               <button
-                className="ad-btn small"
+                className="qt-btn small"
                 onClick={() => {
                   setGuests([])
                   setSaved(false)
@@ -379,8 +379,8 @@ const BulkImport = ({ base, defaultSide, notify }: { base: string; defaultSide: 
             </div>
           </div>
 
-          <div className="ad-table-wrap">
-            <table className="ad-table">
+          <div className="qt-table-wrap">
+            <table className="qt-table">
               <thead>
                 <tr>
                   <th>#</th>
@@ -394,19 +394,19 @@ const BulkImport = ({ base, defaultSide, notify }: { base: string; defaultSide: 
               <tbody>
                 {rows.map((r, i) => (
                   <tr key={i}>
-                    <td className="ad-td-no">{i + 1}</td>
-                    <td className="ad-td-name">{r.name}</td>
-                    <td className="ad-td-note">{r.note || <span className="ad-muted">—</span>}</td>
+                    <td className="qt-td-no">{i + 1}</td>
+                    <td className="qt-td-name">{r.name}</td>
+                    <td className="qt-td-note">{r.note || <span className="qt-muted">—</span>}</td>
                     <td>
-                      <span className={`ad-badge ${r.side}`}>{SIDE_LABEL[r.side]}</span>
+                      <span className={`qt-badge ${r.side}`}>{SIDE_LABEL[r.side]}</span>
                     </td>
-                    <td className="ad-td-link">
+                    <td className="qt-td-link">
                       <a href={r.link} target="_blank" rel="noreferrer">
                         {r.link}
                       </a>
                     </td>
                     <td>
-                      <button className="ad-btn small" onClick={async () => notify((await copyText(r.link)) ? `Đã sao chép link của ${r.name}` : "Không sao chép được")}>
+                      <button className="qt-btn small" onClick={async () => notify((await copyText(r.link)) ? `Đã sao chép link của ${r.name}` : "Không sao chép được")}>
                         Sao chép
                       </button>
                     </td>

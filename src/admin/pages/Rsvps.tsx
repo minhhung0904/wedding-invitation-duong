@@ -94,32 +94,32 @@ export const Rsvps = ({ notify }: { notify: (m: string) => void }) => {
 
   return (
     <>
-      <div className="ad-stats">
-        <div className="ad-stat">
+      <div className="qt-stats">
+        <div className="qt-stat">
           <b>{stats.total}</b>
           <span>Lượt xác nhận</span>
         </div>
-        <div className="ad-stat accent">
+        <div className="qt-stat accent">
           <b>{stats.people}</b>
           <span>Người sẽ tham dự</span>
           <small>từ {stats.yes} xác nhận “Có”</small>
         </div>
-        <div className="ad-stat">
+        <div className="qt-stat">
           <b>{stats.no}</b>
           <span>Không tham dự</span>
         </div>
       </div>
 
-      <section className="ad-card">
-        <div className="ad-filters">
-          <div className="ad-tabs">
+      <section className="qt-card">
+        <div className="qt-filters">
+          <div className="qt-tabs">
             {(["all", "nha-trai", "nha-gai"] as const).map((s) => (
               <button key={s} className={side === s ? "active" : ""} onClick={() => setSide(s)}>
                 {s === "all" ? "Tất cả" : SIDE_LABEL[s]}
               </button>
             ))}
           </div>
-          <div className="ad-tabs">
+          <div className="qt-tabs">
             {(
               [
                 ["all", "Tất cả"],
@@ -132,26 +132,26 @@ export const Rsvps = ({ notify }: { notify: (m: string) => void }) => {
               </button>
             ))}
           </div>
-          <input className="ad-input ad-search" placeholder="Tìm theo tên hoặc tên trên link…" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <div className="ad-row-actions ad-filters-actions">
-            <button className="ad-btn small" onClick={load} disabled={loading}>
+          <input className="qt-input qt-search" placeholder="Tìm theo tên hoặc tên trên link…" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <div className="qt-row-actions qt-filters-actions">
+            <button className="qt-btn small" onClick={load} disabled={loading}>
               {loading ? "Đang tải…" : "Tải lại"}
             </button>
-            <button className="ad-btn small" onClick={download} disabled={!shown.length}>
+            <button className="qt-btn small" onClick={download} disabled={!shown.length}>
               Tải Excel
             </button>
           </div>
         </div>
 
         {error ? (
-          <p className="ad-error">{error}</p>
+          <p className="qt-error">{error}</p>
         ) : list === null ? (
-          <p className="ad-empty">Đang tải…</p>
+          <p className="qt-empty">Đang tải…</p>
         ) : shown.length === 0 ? (
-          <p className="ad-empty">{all.length ? "Không có xác nhận phù hợp." : "Chưa có ai xác nhận tham dự."}</p>
+          <p className="qt-empty">{all.length ? "Không có xác nhận phù hợp." : "Chưa có ai xác nhận tham dự."}</p>
         ) : (
-          <div className="ad-table-wrap">
-            <table className="ad-table ad-rsvp-table">
+          <div className="qt-table-wrap">
+            <table className="qt-table qt-rsvp-table">
               <thead>
                 <tr>
                   <th>#</th>
@@ -167,29 +167,29 @@ export const Rsvps = ({ notify }: { notify: (m: string) => void }) => {
               <tbody>
                 {paged.items.map((r, i) => (
                   <tr key={r.id}>
-                    <td className="ad-td-no">{paged.offset + i + 1}</td>
-                    <td className="ad-td-name">{r.name}</td>
-                    <td className="ad-td-invitee">
+                    <td className="qt-td-no">{paged.offset + i + 1}</td>
+                    <td className="qt-td-name">{r.name}</td>
+                    <td className="qt-td-invitee">
                       {r.invitee ? (
                         <a href={linkOf(r)} target="_blank" rel="noreferrer" title="Mở link thiệp khách đã dùng để hồi âm">
                           {r.invitee}
                         </a>
                       ) : (
-                        <span className="ad-muted" title="Khách mở link không có tên">
+                        <span className="qt-muted" title="Khách mở link không có tên">
                           Link chung
                         </span>
                       )}
                     </td>
                     <td>
-                      <span className={`ad-badge ${r.side}`}>{SIDE_LABEL[r.side]}</span>
+                      <span className={`qt-badge ${r.side}`}>{SIDE_LABEL[r.side]}</span>
                     </td>
                     <td>
-                      <span className={`ad-attend ${r.attend}`}>{r.attend === "yes" ? "Có" : "Không"}</span>
+                      <span className={`qt-attend ${r.attend}`}>{r.attend === "yes" ? "Có" : "Không"}</span>
                     </td>
-                    <td className="ad-td-guests">{r.attend === "yes" ? `${r.guests} người` : "—"}</td>
-                    <td className="ad-td-time">{fmtDate(r.updatedAt)}</td>
+                    <td className="qt-td-guests">{r.attend === "yes" ? `${r.guests} người` : "—"}</td>
+                    <td className="qt-td-time">{fmtDate(r.updatedAt)}</td>
                     <td>
-                      <button className="ad-btn small ghost" onClick={() => remove(r)}>
+                      <button className="qt-btn small ghost" onClick={() => remove(r)}>
                         Xoá
                       </button>
                     </td>

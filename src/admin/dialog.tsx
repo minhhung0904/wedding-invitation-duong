@@ -79,32 +79,32 @@ export const DialogHost = () => {
   const danger = req.kind === "confirm" && req.danger
 
   return (
-    <div className="ad-dialog-backdrop" onMouseDown={(e) => e.target === e.currentTarget && close(false)}>
-      <form className="ad-dialog" role="alertdialog" aria-modal="true" aria-labelledby="ad-dialog-title" onSubmit={submit}>
+    <div className="qt-dialog-backdrop" onMouseDown={(e) => e.target === e.currentTarget && close(false)}>
+      <form className="qt-dialog" role="alertdialog" aria-modal="true" aria-labelledby="qt-dialog-title" onSubmit={submit}>
         {danger && (
-          <span className="ad-dialog-icon" aria-hidden="true">
+          <span className="qt-dialog-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 12.2a1 1 0 0 0 1 .8h7.2a1 1 0 0 0 1-.8L17.5 7M10.2 11v5.5M13.8 11v5.5" />
             </svg>
           </span>
         )}
-        <h3 id="ad-dialog-title">{req.title}</h3>
-        {req.message && <div className="ad-dialog-msg">{req.message}</div>}
+        <h3 id="qt-dialog-title">{req.title}</h3>
+        {req.message && <div className="qt-dialog-msg">{req.message}</div>}
         {req.kind === "text" && (
           <input
             ref={inputRef}
-            className="ad-input"
+            className="qt-input"
             value={text}
             placeholder={req.placeholder}
             maxLength={req.maxLength}
             onChange={(e) => setText(e.target.value)}
           />
         )}
-        <div className="ad-dialog-actions">
-          <button type="button" className="ad-btn" onClick={() => close(false)}>
+        <div className="qt-dialog-actions">
+          <button type="button" className="qt-btn" onClick={() => close(false)}>
             {(req.kind === "confirm" && req.cancelText) || "Huỷ"}
           </button>
-          <button ref={okRef} type="submit" className={`ad-btn ${danger ? "danger-solid" : "primary"}`}>
+          <button ref={okRef} type="submit" className={`qt-btn ${danger ? "danger-solid" : "primary"}`}>
             {req.confirmText || (danger ? "Xoá" : "Đồng ý")}
           </button>
         </div>

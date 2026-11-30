@@ -64,7 +64,7 @@ export const Wishes = ({ notify }: { notify: (m: string) => void }) => {
       message: (
         <>
           Lời chúc của <b>{w.name}</b>:
-          <q className="ad-dialog-quote">{w.message.length > 160 ? `${w.message.slice(0, 160)}…` : w.message}</q>
+          <q className="qt-dialog-quote">{w.message.length > 160 ? `${w.message.slice(0, 160)}…` : w.message}</q>
           Muốn chỉ ẩn khỏi thiệp (vẫn giữ lại) thì dùng nút “Ẩn khỏi thiệp”.
         </>
       ),
@@ -91,31 +91,31 @@ export const Wishes = ({ notify }: { notify: (m: string) => void }) => {
 
   return (
     <>
-      <div className="ad-stats">
-        <div className="ad-stat">
+      <div className="qt-stats">
+        <div className="qt-stat">
           <b>{stats.total}</b>
           <span>Tổng lời chúc</span>
         </div>
-        <div className="ad-stat">
+        <div className="qt-stat">
           <b>{stats.visible}</b>
           <span>Đang hiện trên thiệp</span>
         </div>
-        <div className="ad-stat">
+        <div className="qt-stat">
           <b>{stats.hidden}</b>
           <span>Đã ẩn</span>
         </div>
       </div>
 
-      <section className="ad-card">
-        <div className="ad-filters">
-          <div className="ad-tabs">
+      <section className="qt-card">
+        <div className="qt-filters">
+          <div className="qt-tabs">
             {(["all", "nha-trai", "nha-gai"] as const).map((s) => (
               <button key={s} className={side === s ? "active" : ""} onClick={() => setSide(s)}>
                 {s === "all" ? "Tất cả" : SIDE_LABEL[s]}
               </button>
             ))}
           </div>
-          <div className="ad-tabs">
+          <div className="qt-tabs">
             {(
               [
                 ["all", "Mọi trạng thái"],
@@ -128,39 +128,39 @@ export const Wishes = ({ notify }: { notify: (m: string) => void }) => {
               </button>
             ))}
           </div>
-          <input className="ad-input ad-search" placeholder="Tìm theo tên hoặc nội dung…" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <div className="ad-row-actions ad-filters-actions">
-            <button className="ad-btn small" onClick={load} disabled={loading}>
+          <input className="qt-input qt-search" placeholder="Tìm theo tên hoặc nội dung…" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <div className="qt-row-actions qt-filters-actions">
+            <button className="qt-btn small" onClick={load} disabled={loading}>
               {loading ? "Đang tải…" : "Tải lại"}
             </button>
-            <button className="ad-btn small" onClick={download} disabled={!shown.length}>
+            <button className="qt-btn small" onClick={download} disabled={!shown.length}>
               Tải Excel
             </button>
           </div>
         </div>
 
         {error ? (
-          <p className="ad-error">{error}</p>
+          <p className="qt-error">{error}</p>
         ) : list === null ? (
-          <p className="ad-empty">Đang tải…</p>
+          <p className="qt-empty">Đang tải…</p>
         ) : shown.length === 0 ? (
-          <p className="ad-empty">{all.length ? "Không có lời chúc phù hợp." : "Chưa có lời chúc nào."}</p>
+          <p className="qt-empty">{all.length ? "Không có lời chúc phù hợp." : "Chưa có lời chúc nào."}</p>
         ) : (
-          <ul className="ad-wishes">
+          <ul className="qt-wishes">
             {paged.items.map((w) => (
               <li key={w.id} className={w.hidden ? "is-hidden" : ""}>
-                <div className="ad-wish-head">
+                <div className="qt-wish-head">
                   <b>{w.name}</b>
-                  <span className={`ad-badge ${w.side}`}>{SIDE_LABEL[w.side]}</span>
-                  {w.hidden && <span className="ad-badge muted">Đã ẩn</span>}
+                  <span className={`qt-badge ${w.side}`}>{SIDE_LABEL[w.side]}</span>
+                  {w.hidden && <span className="qt-badge muted">Đã ẩn</span>}
                   <time>{fmtDate(w.createdAt)}</time>
                 </div>
-                <p className="ad-wish-msg">{w.message}</p>
-                <div className="ad-row-actions">
-                  <button className="ad-btn small" onClick={() => toggleHidden(w)}>
+                <p className="qt-wish-msg">{w.message}</p>
+                <div className="qt-row-actions">
+                  <button className="qt-btn small" onClick={() => toggleHidden(w)}>
                     {w.hidden ? "Hiện lại" : "Ẩn khỏi thiệp"}
                   </button>
-                  <button className="ad-btn small danger" onClick={() => remove(w)}>
+                  <button className="qt-btn small danger" onClick={() => remove(w)}>
                     Xoá
                   </button>
                 </div>

@@ -64,7 +64,7 @@ export default function Admin() {
   if (!authed) {
     return (
       <div className="admin admin-guest">
-        <header className="ad-head">
+        <header className="qt-head">
           <h1>Quản trị thiệp</h1>
           <p>
             {GROOM_NAME} &amp; {BRIDE_NAME} · {WEDDING_DATE_TEXT}
@@ -73,21 +73,21 @@ export default function Admin() {
         <Login
           onSuccess={() => setAuthed(true)}
         />
-        {toast && <div className="ad-toast">{toast}</div>}
+        {toast && <div className="qt-toast">{toast}</div>}
       </div>
     )
   }
 
   return (
     <div className="admin admin-app">
-      <aside className="ad-side">
-        <div className="ad-brand">
+      <aside className="qt-side">
+        <div className="qt-brand">
           <b>Quản trị thiệp</b>
           <span>
             {GROOM_NAME} &amp; {BRIDE_NAME}
           </span>
         </div>
-        <nav className="ad-nav">
+        <nav className="qt-nav">
           {ADMIN_ROUTES.map((r) => (
             <a
               key={r.path}
@@ -103,34 +103,34 @@ export default function Admin() {
             </a>
           ))}
         </nav>
-        <button className="ad-logout" onClick={logout}>
+        <button className="qt-logout" onClick={logout}>
           Đăng xuất
         </button>
       </aside>
 
-      <main className="ad-main">
+      <main className="qt-main">
         {route ? (
           <>
-            <div className="ad-page-head">
+            <div className="qt-page-head">
               <h2>{route.label}</h2>
               {route.description && <p>{route.description}</p>}
             </div>
             {route.render({ notify })}
           </>
         ) : path === ADMIN_BASE ? null : (
-          <div className="ad-card ad-notfound">
+          <div className="qt-card qt-notfound">
             <h2>Không tìm thấy trang</h2>
             <p>
               Đường dẫn <code>{path}</code> không tồn tại.
             </p>
-            <button className="ad-btn primary" onClick={() => navigate(ADMIN_ROUTES[0].path)}>
+            <button className="qt-btn primary" onClick={() => navigate(ADMIN_ROUTES[0].path)}>
               Về trang {ADMIN_ROUTES[0].label}
             </button>
           </div>
         )}
       </main>
 
-      {toast && <div className="ad-toast">{toast}</div>}
+      {toast && <div className="qt-toast">{toast}</div>}
       <DialogHost />
     </div>
   )

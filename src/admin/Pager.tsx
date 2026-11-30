@@ -42,33 +42,33 @@ export const Pager = ({ paged }: { paged: ReturnType<typeof usePaged> }) => {
   const go = (p: number) => {
     setPage(p)
     // đưa đầu khối danh sách (thẻ chứa thanh này) vào màn hình
-    const card = ref.current?.closest(".ad-card")
+    const card = ref.current?.closest(".qt-card")
     // bảng có thanh cuộn riêng (máy tính) => về dòng đầu
-    card?.querySelectorAll(".ad-table-wrap").forEach((el) => (el.scrollTop = 0))
+    card?.querySelectorAll(".qt-table-wrap").forEach((el) => (el.scrollTop = 0))
     if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
   return (
-    <div className="ad-pager" ref={ref}>
-      <span className="ad-pager-info">
+    <div className="qt-pager" ref={ref}>
+      <span className="qt-pager-info">
         {offset + 1}–{offset + items.length} / {total}
       </span>
-      <div className="ad-pager-btns">
-        <button className="ad-btn small" disabled={page <= 1} onClick={() => go(page - 1)} aria-label="Trang trước">
+      <div className="qt-pager-btns">
+        <button className="qt-btn small" disabled={page <= 1} onClick={() => go(page - 1)} aria-label="Trang trước">
           ‹
         </button>
         {pageList(page, pages).map((p, i) =>
           p === "…" ? (
-            <span key={`gap-${i}`} className="ad-pager-gap">
+            <span key={`gap-${i}`} className="qt-pager-gap">
               …
             </span>
           ) : (
-            <button key={p} className={`ad-btn small ${p === page ? "primary" : ""}`} onClick={() => go(p)} aria-current={p === page ? "page" : undefined}>
+            <button key={p} className={`qt-btn small ${p === page ? "primary" : ""}`} onClick={() => go(p)} aria-current={p === page ? "page" : undefined}>
               {p}
             </button>
           ),
         )}
-        <button className="ad-btn small" disabled={page >= pages} onClick={() => go(page + 1)} aria-label="Trang sau">
+        <button className="qt-btn small" disabled={page >= pages} onClick={() => go(page + 1)} aria-label="Trang sau">
           ›
         </button>
       </div>

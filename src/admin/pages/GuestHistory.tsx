@@ -141,10 +141,10 @@ export const GuestHistory = ({ base, notify }: { base: string; notify: (m: strin
     )
 
   return (
-    <section className="ad-card ad-history">
-      <div className="ad-history-head">
-        <h3 className="ad-sub">Lịch sử link thiệp</h3>
-        <div className="ad-history-stats">
+    <section className="qt-card qt-history">
+      <div className="qt-history-head">
+        <h3 className="qt-sub">Lịch sử link thiệp</h3>
+        <div className="qt-history-stats">
           <span>
             <b>{stats.total}</b> khách
           </span>
@@ -157,15 +157,15 @@ export const GuestHistory = ({ base, notify }: { base: string; notify: (m: strin
         </div>
       </div>
 
-      <div className="ad-filters">
-        <div className="ad-tabs">
+      <div className="qt-filters">
+        <div className="qt-tabs">
           {(["all", "nha-trai", "nha-gai"] as const).map((s) => (
             <button key={s} className={side === s ? "active" : ""} onClick={() => setSide(s)}>
               {s === "all" ? "Tất cả" : SIDE_LABEL[s]}
             </button>
           ))}
         </div>
-        <div className="ad-tabs">
+        <div className="qt-tabs">
           {(
             [
               ["all", "Mọi trạng thái"],
@@ -178,26 +178,26 @@ export const GuestHistory = ({ base, notify }: { base: string; notify: (m: strin
             </button>
           ))}
         </div>
-        <input className="ad-input ad-search" placeholder="Tìm theo tên hoặc ghi chú…" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <div className="ad-row-actions ad-filters-actions">
-          <button className="ad-btn small" onClick={load} disabled={loading}>
+        <input className="qt-input qt-search" placeholder="Tìm theo tên hoặc ghi chú…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <div className="qt-row-actions qt-filters-actions">
+          <button className="qt-btn small" onClick={load} disabled={loading}>
             {loading ? "Đang tải…" : "Tải lại"}
           </button>
-          <button className="ad-btn small" onClick={download} disabled={!shown.length}>
+          <button className="qt-btn small" onClick={download} disabled={!shown.length}>
             Tải Excel
           </button>
         </div>
       </div>
 
       {error ? (
-        <p className="ad-error">{error}</p>
+        <p className="qt-error">{error}</p>
       ) : list === null ? (
-        <p className="ad-empty">Đang tải…</p>
+        <p className="qt-empty">Đang tải…</p>
       ) : shown.length === 0 ? (
-        <p className="ad-empty">{all.length ? "Không có khách phù hợp." : "Chưa có khách nào. Sao chép link ở ô “Một khách” hoặc lưu danh sách từ Excel để bắt đầu."}</p>
+        <p className="qt-empty">{all.length ? "Không có khách phù hợp." : "Chưa có khách nào. Sao chép link ở ô “Một khách” hoặc lưu danh sách từ Excel để bắt đầu."}</p>
       ) : (
-        <div className="ad-table-wrap">
-          <table className="ad-table ad-history-table">
+        <div className="qt-table-wrap">
+          <table className="qt-table qt-history-table">
             <thead>
               <tr>
                 <th>Đã gửi</th>
@@ -214,44 +214,44 @@ export const GuestHistory = ({ base, notify }: { base: string; notify: (m: strin
                 const link = linkOf(g)
                 return (
                   <tr key={g.id} className={g.sent ? "is-sent" : ""}>
-                    <td className="ad-td-check">
-                      <label className="ad-check" title={g.sent ? "Bỏ đánh dấu đã gửi" : "Đánh dấu đã gửi"}>
+                    <td className="qt-td-check">
+                      <label className="qt-check" title={g.sent ? "Bỏ đánh dấu đã gửi" : "Đánh dấu đã gửi"}>
                         <input type="checkbox" checked={g.sent} onChange={(e) => setSent(g, e.target.checked)} />
                         <span aria-hidden="true" />
                         <em>{g.sent ? "Đã gửi" : "Chưa gửi"}</em>
                       </label>
                     </td>
-                    <td className="ad-td-name">
+                    <td className="qt-td-name">
                       {g.name}
                       {isDup(g) && (
-                        <span className="ad-dup" title="Có khách khác cùng tên — xem ghi chú để phân biệt">
+                        <span className="qt-dup" title="Có khách khác cùng tên — xem ghi chú để phân biệt">
                           trùng tên
                         </span>
                       )}
                     </td>
-                    <td className="ad-td-note">
-                      <button className={`ad-note-btn${g.note ? "" : " empty"}`} onClick={() => editNote(g)} title="Bấm để sửa ghi chú">
+                    <td className="qt-td-note">
+                      <button className={`qt-note-btn${g.note ? "" : " empty"}`} onClick={() => editNote(g)} title="Bấm để sửa ghi chú">
                         {g.note || "+ Ghi chú"}
                       </button>
                     </td>
                     <td>
-                      <span className={`ad-badge ${g.side}`}>{SIDE_LABEL[g.side]}</span>
+                      <span className={`qt-badge ${g.side}`}>{SIDE_LABEL[g.side]}</span>
                     </td>
-                    <td className="ad-td-link">
+                    <td className="qt-td-link">
                       <a href={link} target="_blank" rel="noreferrer">
                         {link}
                       </a>
                     </td>
-                    <td className="ad-td-time">{g.sentAt ? fmtDate(g.sentAt) : "—"}</td>
+                    <td className="qt-td-time">{g.sentAt ? fmtDate(g.sentAt) : "—"}</td>
                     <td>
-                      <div className="ad-row-actions ad-history-actions">
-                        <button className="ad-btn small" onClick={() => copy(link, `Đã sao chép link của ${g.name}`)}>
+                      <div className="qt-row-actions qt-history-actions">
+                        <button className="qt-btn small" onClick={() => copy(link, `Đã sao chép link của ${g.name}`)}>
                           Sao chép link
                         </button>
-                        <button className="ad-btn small" onClick={() => copy(inviteMessage(g.name, g.side, link), `Đã sao chép lời mời cho ${g.name}`)}>
+                        <button className="qt-btn small" onClick={() => copy(inviteMessage(g.name, g.side, link), `Đã sao chép lời mời cho ${g.name}`)}>
                           Lời mời
                         </button>
-                        <button className="ad-btn small ghost" onClick={() => remove(g)} aria-label={`Xoá ${g.name}`}>
+                        <button className="qt-btn small ghost" onClick={() => remove(g)} aria-label={`Xoá ${g.name}`}>
                           Xoá
                         </button>
                       </div>

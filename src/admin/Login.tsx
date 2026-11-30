@@ -22,32 +22,32 @@ export const Login = ({ onSuccess }: { onSuccess: () => void }) => {
   }
 
   return (
-    <form className="ad-card ad-login" onSubmit={submit}>
+    <form className="qt-card qt-login" onSubmit={submit}>
       <h2>Đăng nhập</h2>
-      <label className="ad-label" htmlFor="ad-user">
+      <label className="qt-label" htmlFor="qt-user">
         Tên đăng nhập
       </label>
-      <input id="ad-user" className="ad-input" autoComplete="username" autoFocus value={username} onChange={(e) => setUsername(e.target.value)} />
-      <label className="ad-label" htmlFor="ad-pass">
+      <input id="qt-user" className="qt-input" autoComplete="username" autoFocus value={username} onChange={(e) => setUsername(e.target.value)} />
+      <label className="qt-label" htmlFor="qt-pass">
         Mật khẩu
       </label>
-      <div className="ad-pw">
+      <div className="qt-pw">
         <input
-          id="ad-pass"
-          className="ad-input"
+          id="qt-pass"
+          className="qt-input"
           type={showPw ? "text" : "password"}
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button type="button" className="ad-link" onClick={() => setShowPw((v) => !v)}>
+        <button type="button" className="qt-link" onClick={() => setShowPw((v) => !v)}>
           {showPw ? "Ẩn" : "Hiện"}
         </button>
       </div>
-      <p className="ad-error" role="alert">
+      <p className="qt-error" role="alert">
         {error}
       </p>
-      <button className="ad-btn primary" type="submit" disabled={busy || !username || !password}>
+      <button className="qt-btn primary" type="submit" disabled={busy || !username || !password}>
         {busy ? "Đang đăng nhập…" : "Đăng nhập"}
       </button>
     </form>
