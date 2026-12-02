@@ -19,17 +19,51 @@ export const MusicButton = () => {
       .catch(() => setPlaying(false))
 
   useEffect(() => {
-    play()
-    const first = () => {
-      if (!userPaused.current && audioRef.current?.paused) play()
-      window.removeEventListener("pointerdown", first)
-      window.removeEventListener("keydown", first)
+    const audio = audioRef.current
+    if (!audio) return
+    // Giống thiệp gốc: thử phát ngay; nếu bị chặn thì thử lại ở mọi thao tác của khách
+    // (pha capture), chỉ ngừng khi đã phát được.
+    const events = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const
+    let done = false
+    const stop = () => {
+      done = true
+      events.forEach((ev) => document.removeEventListener(ev, onGesture, true))
     }
-    window.addEventListener("pointerdown", first)
-    window.addEventListener("keydown", first)
+    const attempt = () => {
+      if (done) return
+      if (userPaused.current || !audio.paused) return stop()
+      audio.play().then(() => {
+        setPlaying(true)
+        stop()
+      }, () => {})
+    }
+    function onGesture(e: Event) {
+      if ((e.target as Element | null)?.closest?.(".music-btn")) return // nút nhạc tự xử lý
+      attempt()
+    }
+    events.forEach((ev) => document.addEventListener(ev, onGesture, { capture: true, passive: true }))
+    attempt()
+
+    // Ẩn tab thì tạm dừng, quay lại thì phát tiếp
+    let resume = false
+    const onVisibility = () => {
+      if (document.hidden) {
+        resume = !audio.paused
+        if (resume) audio.pause()
+      } else if (resume && !userPaused.current) {
+        resume = false
+        audio.play().catch(() => {})
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+    const sync = () => setPlaying(!audio.paused)
+    audio.addEventListener("play", sync)
+    audio.addEventListener("pause", sync)
     return () => {
-      window.removeEventListener("pointerdown", first)
-      window.removeEventListener("keydown", first)
+      stop()
+      document.removeEventListener("visibilitychange", onVisibility)
+      audio.removeEventListener("play", sync)
+      audio.removeEventListener("pause", sync)
     }
   }, [])
 
