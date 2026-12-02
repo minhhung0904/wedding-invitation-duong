@@ -20,7 +20,7 @@ export const INVITE_LINES = ["TRÂN TRỌNG KÍNH MỜI", "ĐẾN CHUNG VUI CÙN
 // Tên khách mặc định. Link riêng cho từng người: ...?khach=Anh%20Nam
 export const DEFAULT_GUEST = "Quý Khách"
 
-export const ADDRESS = "Kho Mười Tấn, Xóm 2 Văn Sơn, Đô Lương, Nghệ An"
+export const ADDRESS = "Kho Mười Tấn, Xóm 1 Văn Sơn, Đô Lương, Nghệ An"
 // Link nút "Xem chỉ đường" — tư gia nhà trai (cả 2 sự kiện trên thiệp nhà trai, "Lễ thành hôn" trên thiệp nhà gái)
 export const MAP_URL = "https://maps.app.goo.gl/6Lyv2izEqJVhsfnYA?g_st=ic"
 
