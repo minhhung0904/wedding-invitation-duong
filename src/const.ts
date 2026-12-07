@@ -29,14 +29,21 @@ export const BRIDE_HOME_ADDRESS = "Xóm Yên Sơn 2, Đô Lương, Nghệ An"
 export const BRIDE_HOME_MAP_URL =
   "https://www.google.com/maps/place/18%C2%B054'40.0%22N+105%C2%B019'38.1%22E/@18.9107521,105.3261353,18.5z/data=!4m4!3m3!8m2!3d18.9111111!4d105.32725?hl=vi&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
 
+// Giờ "Bữa tiệc chung vui" riêng của thiệp nhà gái (EVENTS bên dưới là của nhà trai)
+export const BRIDE_PARTY_TIME = {
+  time: "được tổ chức vào lúc 17h00, Thứ Bảy",
+  day: "19",
+  lunar: "(Tức ngày 11 tháng 11 năm Bính Ngọ)", // 19/12/2026 = 11/11 âm lịch
+}
+
 export const EVENTS = [
   {
     name: "bữa tiệc chung vui",
-    time: "được tổ chức vào lúc 17h00, Thứ Bảy",
-    day: "19",
+    time: "được tổ chức vào lúc 9h00, Chủ Nhật",
+    day: "20",
     month: "tháng 12",
     year: "năm 2026",
-    lunar: "(Tức ngày 11 tháng 11 năm Bính Ngọ)", // 19/12/2026 = 11/11 âm lịch (20/12 mới là 12/11)
+    lunar: "(Tức ngày 12 tháng 11 năm Bính Ngọ)",
     place: "tại tư gia nhà trai",
     address: ADDRESS,
     mapUrl: MAP_URL,

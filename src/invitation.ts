@@ -8,6 +8,7 @@ import {
   BRIDE_HOME_ADDRESS,
   BRIDE_HOME_MAP_URL,
   BRIDE_NAME,
+  BRIDE_PARTY_TIME,
   EVENTS,
   GROOM_FAMILY,
   GROOM_NAME,
@@ -37,10 +38,10 @@ export const INV = {
   families: isBrideSide ? [brideFamily, groomFamily] : [groomFamily, brideFamily],
   /** Nhãn trên 2 ảnh ở phần Love Story (ảnh trên / ảnh dưới) */
   people: isBrideSide ? [bride, groom] : [groom, bride],
-  /** Sự kiện: thiệp nhà gái đổi nơi tổ chức "Bữa tiệc chung vui" */
+  /** Sự kiện: thiệp nhà gái đổi giờ và nơi tổ chức "Bữa tiệc chung vui" */
   events: isBrideSide
     ? EVENTS.map((ev, i) =>
-        i === 0 ? { ...ev, place: "tại tư gia nhà gái", address: BRIDE_HOME_ADDRESS, mapUrl: BRIDE_HOME_MAP_URL } : ev,
+        i === 0 ? { ...ev, ...BRIDE_PARTY_TIME, place: "tại tư gia nhà gái", address: BRIDE_HOME_ADDRESS, mapUrl: BRIDE_HOME_MAP_URL } : ev,
       )
     : EVENTS,
   /** Tên trên tab trình duyệt */
