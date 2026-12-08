@@ -82,9 +82,21 @@ export const Toolbar = () => {
     setTimeout(() => setToastMsg(""), 1800)
   }
 
-  // Bấm "Lời chúc" / "Gửi lời chúc..." => luôn mở cửa sổ gửi lời chúc
-  const openWish = () => setWishOpen(true)
-  useEffect(() => onUiEvent("open-wish", openWish), [])
+  // Bấm "Lời chúc" / "Gửi lời chúc..." => luôn mở cửa sổ gửi lời chúc.
+  // Mở từ phần xác nhận tham dự thì có kèm tên khách để điền sẵn (vẫn sửa được).
+  const [wishName, setWishName] = useState("")
+  const openWish = () => {
+    setWishName("")
+    setWishOpen(true)
+  }
+  useEffect(
+    () =>
+      onUiEvent("open-wish", (name) => {
+        setWishName(name ?? "")
+        setWishOpen(true)
+      }),
+    [],
+  )
 
   return (
     <>
@@ -151,6 +163,7 @@ export const Toolbar = () => {
 
       <Modal open={wishOpen} onClose={() => setWishOpen(false)} title="Lời chúc" icon={DECOR.messageHeart}>
         <WishPanel
+          defaultName={wishName}
           onSent={() => {
             setWishOpen(false)
             toast("Đã gửi lời chúc. Cảm ơn bạn!")
@@ -189,8 +202,8 @@ export const Toolbar = () => {
 }
 
 /** Ô gửi lời chúc — gửi thành công thì xoá nội dung, đóng cửa sổ; lỗi thì báo và giữ nguyên nội dung */
-const WishPanel = ({ onSent }: { onSent: () => void }) => {
-  const [name, setName] = useState("")
+const WishPanel = ({ defaultName, onSent }: { defaultName: string; onSent: () => void }) => {
+  const [name, setName] = useState(defaultName)
   const [message, setMessage] = useState("")
   const [sending, setSending] = useState(false)
   const [error, setError] = useState("")

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react"
 import { getSavedRsvp, sendRsvp } from "../../api"
 import { RSVP_NOTE } from "../../const"
+import { emitUiEvent } from "../../events"
 import { Box, FONT, Text } from "../canvas"
 import "./index.scss"
 
@@ -24,6 +25,7 @@ export const Rsvp = () => {
     try {
       await sendRsvp({ name: name.trim(), attend, guests: attend === "yes" ? guests : 0 })
       setStatus("done")
+      emitUiEvent("open-wish", name.trim()) // gửi xong thì mời khách viết lời chúc, điền sẵn tên
     } catch (err) {
       // gửi lỗi (mất mạng / máy chủ lỗi) => báo lỗi, giữ nguyên form để gửi lại
       setError(err instanceof Error ? err.message : "Không gửi được, vui lòng thử lại")
