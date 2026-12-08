@@ -228,7 +228,7 @@ const WishPanel = ({ defaultName, onSent }: { defaultName: string; onSent: () =>
   return (
     <form className="wish-form" onSubmit={submit}>
       <input placeholder="Tên của bạn" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
-      <textarea placeholder="Một lời chúc của bạn là cả niềm vui của tụi mình 💌" value={message} maxLength={500} onChange={(e) => setMessage(e.target.value)} />
+      <textarea placeholder="Một lời chúc của bạn là cả niềm vui của tụi mình ♡" value={message} maxLength={500} onChange={(e) => setMessage(e.target.value)} />
       {error && (
         <p className="wish-error" role="alert">
           {error}
