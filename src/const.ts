@@ -103,6 +103,12 @@ export const GIFT_ACCOUNTS: GiftAccount[] = [
   { role: "bride", name: "THAI THUY DUONG", bank: "TPBank (Tiên Phong)", bankBin: "970423", accountNumber: "0365801106", qr: "" },
 ]
 
+// Khối "Quà mừng" (QR chuyển khoản) hiện thẳng trên thiệp, thay chỗ hộp quà cũ (giữa phần Xác nhận và "Thank you").
+// GIFT_SECTION_H: chiều cao khối QR. GIFT_BLOCK_H: số px "Thank you" + lời cảm ơn bị đẩy xuống (và thiệp dài thêm)
+// = khối QR + khoảng cách − chỗ hộp quà đã bỏ (~150px). Không có tài khoản thì không có khối QR, kéo "Thank you" lên.
+export const GIFT_SECTION_H = 480
+export const GIFT_BLOCK_H = GIFT_ACCOUNTS.length ? 340 : -150
+
 // Nhạc nền: "Váy Cưới - Kai Đinh x ERIK" (như thiệp gốc)
 export const MUSIC_URL = `${import.meta.env.BASE_URL}music.mp3`
 

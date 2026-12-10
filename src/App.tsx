@@ -10,7 +10,7 @@ import { Thanks } from "./component/thanks"
 import { MusicButton } from "./component/music"
 import { AutoScrollButton } from "./component/autoScroll"
 import { Toolbar } from "./component/toolbar"
-import { Gift } from "./component/gift"
+import { Gift, GiftSection } from "./component/gift"
 import { WishSidebar } from "./component/wishSidebar"
 
 function App() {
@@ -25,6 +25,7 @@ function App() {
           <Calendar />
           <Album />
           <Rsvp />
+          <GiftSection />
           <Thanks />
         </Canvas>
       </main>

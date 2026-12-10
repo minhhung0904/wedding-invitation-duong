@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { GIFT_BLOCK_H } from "../../const"
 import "./index.scss"
 
 /** Kích thước thiết kế gốc của thiệp (px) — giống thiệp CineLove. */
 export const CANVAS_W = 500
-export const CANVAS_H = 6577
+export const CANVAS_H = 6577 + GIFT_BLOCK_H
 
 /** Font gốc của thiệp (file trong public/fonts, khai báo ở public/fonts/fonts.css). */
 export const FONT = {
